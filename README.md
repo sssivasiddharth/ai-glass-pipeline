@@ -1,12 +1,12 @@
 # AI Glass — Real-Time Multilingual Subtitle Pipeline
 
-> A Whisper-based live speech recognition and translation pipeline for wearable edge deployment, built on commodity hardware for under 1,250 INR (~$15).
+> A Whisper-based live speech recognition and translation pipeline for wearable edge deployment, built on commodity hardware.
 
 ---
 
 ## Overview
 
-AI Glass is a real-time subtitle and translation system designed around the constraints of wearable deployment: a single built-in microphone, no GPU, and a sub-$15 hardware budget. Phase 0 establishes the pipeline's failure-mode taxonomy, operational envelope, and safety-monitor architecture entirely in software, with display output simulated in the terminal as a 16×4 ASCII box mirroring the target SSD1306 OLED.
+AI Glass is a real-time subtitle and translation system designed around the constraints of wearable deployment: a single built-in microphone, no GPU, and on a commodity hardware. Phase 0 establishes the pipeline's failure-mode taxonomy, operational envelope, and safety-monitor architecture entirely in software, with display output simulated in the terminal as a 16×4 ASCII box mirroring the target SSD1306 OLED.
 
 The system captures audio in 4-second chunks, applies an adaptive silence gate and VAD-based trimmer, runs Whisper base inference inside a hard safety timeout, and passes clean output to a translation and display stage. Every active cycle is logged to a timestamped CSV for post-hoc analysis.
 
@@ -69,8 +69,8 @@ The 44-cycle pace-switching run referenced in the paper is archived as `latency_
 
 ## Paper and Data
 
-- **Paper:** *Empirical Characterization of Real-Time Whisper ASR Under Constrained Deployment: Failure Modes, Operational Envelope, and Mitigation Architecture*, Sivasiddharth S S — submitted to ICASSP 2027, preprint available at [URL].
-- **Findings Register:** See [`findings-register.md`](./findings-register.md) for in-depth context, experimental detail, and engineering interpretation for all sixteen findings — content that the paper's page constraints did not permit.
+- **Paper:** *Empirical Characterization of Real-Time Whisper ASR Under Constrained Deployment: Failure Modes, Operational Envelope, and Mitigation Architecture*, Sivasiddharth S S — submitted to ICASSP 2027.
+- **Findings Register:** See [`findings-register.pdf`](./findings-register.pdf) for in-depth context, experimental detail, and engineering interpretation for all sixteen findings — content that the paper's page constraints did not permit.
 - **Raw logs and transcripts:** Available in `/logs/`.
 
 ---
@@ -101,12 +101,14 @@ The 44-cycle pace-switching run referenced in the paper is archived as `latency_
 ## Repository Structure
 
 ```
-ar-glass/
-├── ai_glass_v0.py            # Phase 0 unified pipeline
-├── findings-register.md      # Expanded documentation for all 16 findings
+i-glass-pipeline/
+├── ai_glass_v0.py                        # Phase 0 unified pipeline
+├── findings-register.md                  # Expanded documentation for all 16 findings
+├── requirements.txt                      # Python dependencies for the pipeline
+├── .gitignore                            # Git ignore rules (e.g., __pycache__)
 ├── logs/
 │   └── latency_log_20260611_125040.csv   # 44-cycle pace-switching reference run
-└── README.md
+└── README.md                             # Project overview and documentation
 ```
 
 ---
