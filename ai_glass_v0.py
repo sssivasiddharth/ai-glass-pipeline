@@ -6,7 +6,7 @@ Built by Sivasiddharth as part of a 56‑day research build.
 
 Key Features:
 - Continuous audio capture (4 s chunks, 16 kHz mono)
-- Whisper‑base transcription with 6 s safety timeout
+- Whisper‑base transcription with 4 s safety timeout
 - Googletrans translation (configurable target language)
 - Calibrated silence gate & VAD‑based silence trimming
 - Adaptive background noise estimation
